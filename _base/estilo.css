@@ -372,3 +372,88 @@ address{font-style:normal}
 .titulo{text-wrap:balance}
 @media (min-width:701px) and (max-width:1000px){.selo{display:none}}
 @media (max-width:819px){.hist__fundo{display:none}}
+
+/* Celular pequeno (até 480px): densidade (10/12). Faixa de 1 linha, barra baixa, títulos e respiros menores,
+   serviços em 2 colunas, história sem altura de tela cheia, nota compacta, mapa baixo, horários em linha e galeria 1:1. */
+.faixa__sm{display:none}
+@media (max-width:480px){
+  :root{--faixa:2rem;--sa:calc(env(safe-area-inset-bottom,0px) * .55);--barra:calc(3.25rem + var(--sa))}
+  body{font-size:1rem}
+  .wrap{width:min(1240px,100% - 2rem)}
+  .faixa{padding:.25rem .7rem;font-size:.7rem;line-height:1.25}
+  .faixa__lg{display:none}.faixa__sm{display:inline}
+  .barra-wa{height:var(--barra);min-height:0;padding:0 1rem var(--sa);gap:.55rem;font-size:1rem;box-shadow:0 -8px 22px rgba(0,0,0,.3)}
+  .barra-wa .ic{width:1.3rem;height:1.3rem}
+  .btn{min-height:3rem;padding:.75rem 1.4rem}
+  .titulo,.hist__texto .titulo,.hist--anim .hist__texto .titulo{font-size:1.9rem;line-height:.95}
+  .lead{margin-top:.8rem;font-size:1rem}
+  .fitas{margin:-1.6rem 0;padding:1.6rem 0}
+  .fita{padding:.35rem 0}
+  .fita--b{margin-top:-.9rem}
+  .fita__item{font-size:1.6rem}
+  .fita__sep{width:1.2rem;height:1.2rem}
+  .ponte{height:2.4rem}
+
+  /* Serviços: 2 colunas, ícone + seta em cima e o nome embaixo (a descrição segue para leitor de tela) */
+  .servicos{padding:3.4rem 0 2.6rem}
+  .servicos__lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:1.3rem}
+  .serv{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.7rem;min-height:0;padding:.8rem .8rem .85rem;border-radius:16px}
+  .serv__icone{width:2.6rem;height:2.6rem}
+  .serv__icone .ic{width:1.35rem;height:1.35rem}
+  .serv h3{font-size:1.55rem;line-height:1}
+  .serv p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+  .serv__seta{top:.8rem;right:.8rem;bottom:auto;margin:0;width:2rem;height:2rem}
+  .serv__seta .ic{width:1.1rem;height:1.1rem}
+
+  /* História "3 toques": segue o conteúdo, sem altura de tela cheia; texto e celular juntos numa tela */
+  .hist,.hist--anim{padding:2.2rem 0}
+  .hist--anim{height:auto;min-height:0;display:block}
+  .hist__palco,.hist--anim .hist__palco{width:calc(100% - 2rem);gap:.8rem}
+  .hist__texto,.hist--anim .hist__texto{gap:.7rem}
+  .hist--anim .hist__passos{min-height:5.1rem}
+  .hist--anim .passo h3{font-size:1.5rem}
+  .hist--anim .passo p{font-size:.88rem;line-height:1.35}
+  .hist--anim .passo__n,.passo__n{width:2.2rem;height:2.2rem;font-size:1.4rem}
+  .cel{--h:min(38svh,230px)}
+  .hist--anim .cel{--h:min(38svh,230px);margin-top:.2rem}
+  .hist:not(.hist--anim) .cel{--h:min(40svh,280px);margin-top:.4rem}
+
+  /* Avaliações: contagem e anel na mesma linha, estrelas e botão logo abaixo */
+  .aval{padding:3.2rem 0}
+  .aval .titulo{margin-bottom:1.2rem}
+  .aval__grade{grid-template-columns:minmax(0,1fr) auto;gap:.9rem 1rem;align-items:center}
+  .aval__num{grid-column:1;grid-row:1}
+  .aval__nota{display:contents}
+  .anel{grid-column:2;grid-row:1;width:104px}
+  .anel b{font-size:3.1rem}
+  .aval__valor{font-size:5.6rem;line-height:.8}
+  .aval__rot{font-size:1.35rem;margin-top:.5rem}
+  .aval__texto{grid-column:1/-1;max-width:none;font-size:1rem}
+  .estrelas--g{--tam:1.2rem;display:inline-block;margin:0 .6rem 0 0;vertical-align:-.2em}
+  .aval__grade .btn{grid-column:1/-1;justify-self:start}
+
+  /* Galeria: 2 colunas, fotos quadradas */
+  .gal{padding:3.2rem 0 3.4rem}
+  .gal__topo{gap:.6rem;margin-bottom:1.2rem}
+  .gal__grade{width:calc(100% - 1.5rem);gap:.5rem}
+  .foto{aspect-ratio:1;border-radius:14px}
+
+  /* Onde fica: mapa de 200px, dia e hora na mesma linha */
+  .onde{padding:3.2rem 0}
+  .onde__grade{gap:1.4rem}
+  .onde__mapa{min-height:0;height:12.5rem;border-radius:18px;box-shadow:4px 4px 0 var(--cobre)}
+  .onde__info{gap:.8rem}
+  .onde__end{font-size:1rem}
+  .estado{font-size:.9rem;padding:.4rem .85rem}
+  .horas th,.horas td{padding:.3rem .5rem;font-size:.9rem;line-height:1.35}
+  .horas .hh{display:inline}
+  .horas .e{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+
+  .rodape{padding:2.6rem 0 calc(1.4rem + var(--barra))}
+  .rodape__nome{font-size:3rem;margin-bottom:1.2rem}
+  .rodape__cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+  .rodape__cols>:last-child{grid-column:1/-1}
+  .rodape__rot{margin-bottom:.4rem;letter-spacing:.03em}
+  .hero__local{text-shadow:0 1px 12px rgba(23,20,15,.9),0 0 2px rgba(23,20,15,.6)}
+  .rodape__previa{margin-top:1.4rem;padding-top:1rem;font-size:.9rem}
+}
